@@ -51,7 +51,7 @@ class InvalidDisplayName(Exception):
 
 
 class InvalidThermostatState(Exception):
-    """The state provided to the thermostat is not a valid one."""
+    """The requested thermostat state is invalid or unavailable."""
 
 
 class InvalidProgramState(Exception):

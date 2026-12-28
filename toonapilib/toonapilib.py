@@ -403,11 +403,15 @@ class Toon:  # pylint: disable=too-many-instance-attributes, too-many-public-met
         self._validate_thermostat_state_name(name)
         id_ = next((id_ for id_, state in STATES.items()
                     if state.lower() == name.lower()), None)
+        preset = self.get_thermostat_state_by_id(id_)
+        if preset is None or preset.temperature is None:
+            raise InvalidThermostatState(
+                f'Toon did not return a setpoint for the {STATES[id_]} preset; no change was sent.')
         url = '{api_url}/thermostat'.format(api_url=self._api_url)
         data = self._session.get(url).json()
         data["activeState"] = id_
         data["programState"] = 2
-        data["currentSetpoint"] = self.get_thermostat_state_by_id(id_).temperature
+        data["currentSetpoint"] = preset.temperature
         response = self._session.put(url, json=data)
         self._logger.debug('Response received {}'.format(response.content))
         self._clear_cache()

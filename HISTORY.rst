@@ -3,6 +3,12 @@
 History
 -------
 
+Unreleased
+----------
+
+* Raise ``InvalidThermostatState`` without sending a thermostat update if Toon
+  did not return a setpoint for the requested preset.
+
 0.0.1 (09-12-2017)
 ---------------------
 
